@@ -147,13 +147,8 @@ export const OnboardingLinkOptions = ({
       />
       <EmailAuthenticationSection
         {...{ data, setData }}
-        isAllowed={
-          isTrial ||
-          (isPro && allowAdvancedLinkControls) ||
-          isBusiness ||
-          isDatarooms ||
-          isDataroomsPlus
-        }
+        // futurepresent self-host: email verification enabled for all teams
+        isAllowed={true}
         handleUpgradeStateChange={handleUpgradeStateChange}
       />
       {data.audienceType === LinkAudienceType.GENERAL ? (
@@ -202,9 +197,8 @@ export const OnboardingLinkOptions = ({
       />
       <WatermarkSection
         {...{ data, setData }}
-        isAllowed={
-          isTrial || isDatarooms || isDataroomsPlus || allowWatermarkOnBusiness
-        }
+        // futurepresent self-host: watermarking enabled for all teams (AGPL code, not ee/)
+        isAllowed={true}
         handleUpgradeStateChange={handleUpgradeStateChange}
         presets={currentPreset}
       />
