@@ -193,9 +193,8 @@ export const LinkOptions = ({
       />
       <WatermarkSection
         {...{ data, setData }}
-        isAllowed={
-          isTrial || isDatarooms || isDataroomsPlus || allowWatermarkOnBusiness
-        }
+        // futurepresent self-host: watermarking enabled for all teams (AGPL code, not ee/)
+        isAllowed={true}
         handleUpgradeStateChange={handleUpgradeStateChange}
         presets={currentPreset}
       />
@@ -238,13 +237,8 @@ export const LinkOptions = ({
           <EmailProtectionSection {...{ data, setData }} />
           <EmailAuthenticationSection
             {...{ data, setData }}
-            isAllowed={
-              isTrial ||
-              (isPro && allowAdvancedLinkControls) ||
-              isBusiness ||
-              isDatarooms ||
-              isDataroomsPlus
-            }
+            // futurepresent self-host: email verification enabled for all teams
+            isAllowed={true}
             handleUpgradeStateChange={handleUpgradeStateChange}
           />
         </>
