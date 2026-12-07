@@ -1,0 +1,43 @@
+# futurepresent: one-off deploy jobs that need a CLI (no Node/Python on the Mac).
+# Add to the fork as .github/workflows/setup-services.yml, then run from the Actions tab.
+# Repo secrets needed: TINYBIRD_ADMIN_TOKEN, TINYBIRD_HOST, TRIGGER_ACCESS_TOKEN
+name: Setup services
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "tinybird or trigger"
+        required: true
+        default: tinybird
+jobs:
+  tinybird:
+    if: ${{ inputs.job == 'tinybird' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install tinybird-cli
+      - name: Push data sources and endpoints
+        working-directory: lib/tinybird
+        env:
+          TB_TOKEN: ${{ secrets.TINYBIRD_ADMIN_TOKEN }}
+          TB_HOST: ${{ secrets.TINYBIRD_HOST }}
+        run: |
+          tb auth --token "$TB_TOKEN" --host "$TB_HOST"
+          tb push datasources/*
+          tb push endpoints/get_*
+  trigger:
+    if: ${{ inputs.job == 'trigger' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+      - name: Deploy Trigger.dev tasks
+        env:
+          TRIGGER_ACCESS_TOKEN: ${{ secrets.TRIGGER_ACCESS_TOKEN }}
+        run: npx trigger.dev@4.5.10 deploy
